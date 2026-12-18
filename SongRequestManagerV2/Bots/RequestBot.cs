@@ -1,4 +1,4 @@
-﻿using CatCore.Models.Shared;
+using CatCore.Models.Shared;
 using CatCore.Models.Twitch.IRC;
 using CatCore.Services.Multiplexer;
 using IPA.Loader;
@@ -24,6 +24,7 @@ using System.Threading.Tasks;
 using System.Timers;
 using System.Web;
 using UnityEngine.SceneManagement;
+using OculusStudios.Platform.Core;
 using Zenject;
 
 #if DEBUG
@@ -114,7 +115,7 @@ namespace SongRequestManagerV2.Bots
         private static readonly string s_success = "";
         #region 構築・破棄
         [Inject]
-        protected void Constractor(IPlatformUserModel platformUserModel)
+        protected void Constractor(IPlatformUser platformUserModel, [InjectOptional] IPlatform platform)
         {
             Logger.Debug("Constractor call");
             if (RequestBotConfig.Instance.PPSearch) {
@@ -126,10 +127,10 @@ namespace SongRequestManagerV2.Bots
             }
             this.Setup();
             if (CurrentUser == null) {
-                platformUserModel.GetUserInfo(CancellationToken.None).Await(r =>
-                {
-                    CurrentUser = r;
-                });
+                CurrentUser = new UserInfo(
+                    platform?.vendor == Vendor.Meta ? UserInfo.Platform.Oculus : (platform?.vendor == Vendor.Valve ? UserInfo.Platform.Steam : UserInfo.Platform.Test),
+                    platformUserModel.userId.ToString(),
+                    platformUserModel.displayName);
             }
         }
         public void Initialize()
