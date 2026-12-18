@@ -5,13 +5,13 @@
   "gameVersion": "1.47.0",
   "id": "SongRequestManagerV2",
   "name": "Song Request Manager V2",
-  "version": "14.0.3",
+  "version": "15.0.0",
   "dependsOn": {
-    "SongCore": "^3.14.15",
-    "BSIPA": "^4.3.5",
-    "CatCore": "^1.1.0",
-    "SiraUtil": "^3.1.14",
-    "BeatSaberMarkupLanguage": "^1.12.3"
+    "SongCore": "^3.17.0",
+    "BSIPA": "^4.3.8",
+    "CatCore": "^1.1.0 || ^2.0.0-alpha2",
+    "SiraUtil": "^3.5.1",
+    "BeatSaberMarkupLanguage": "^1.14.3"
   },
   "links": {
     "project-source": "https://github.com/denpadokei/SongRequestManagerV2"

@@ -85,10 +85,10 @@ jobs:
           game-version: ${{ steps.manifest.outputs.game-version }}
           additional-dependencies: |
             {
-              "BSIPA": "^4.3.5",
-              "SiraUtil": "^3.1.14",
-              "BeatSaberMarkupLanguage": "^1.12.3",
-              "SongCore": "^3.14.15",
+              "BSIPA": "^4.3.8",
+              "SiraUtil": "^3.5.1",
+              "BeatSaberMarkupLanguage": "^1.14.3",
+              "SongCore": "^3.17.0",
               "CatCore": "^1.1.0"
             }
 

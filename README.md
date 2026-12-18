@@ -23,14 +23,14 @@ Twitch のチャットから曲のリクエストを受け付け、ゲーム内�
 
 | 項目 | 内容 |
 | --- | --- |
-| Beat Saber | 1.39.1 |
-| 依存 MOD | SongCore 3.14.15 / BSIPA 4.3.5 / CatCore 1.1.0 / SiraUtil 3.1.14 / BeatSaberMarkupLanguage 1.12.3 |
+| Beat Saber | 1.47.0 |
+| 依存 MOD | SongCore 3.17.0 / BSIPA 4.3.8 / CatCore 1.1.0 以上 (2.0.0-alpha2 以上も可) / SiraUtil 3.5.1 / BeatSaberMarkupLanguage 1.14.3 |
 
 ## インストール
 
-1. Beat Saber を 1.39.1 に合わせる (BSManager などのバージョン管理ツールを推奨)
+1. Beat Saber を 1.47.0 に合わせる (BSManager などのバージョン管理ツールを推奨)
 2. BSIPA と上記の依存 MOD をインストールする
-3. [Releases](https://github.com/denpadokei/SongRequestManagerV2/releases) から `SongRequestManagerV2-14.0.3-bs1.39.1.zip` をダウンロードし、`Plugins` と `UserData` フォルダをゲームフォルダへ上書きコピーする
+3. [Releases](https://github.com/denpadokei/SongRequestManagerV2/releases) から `SongRequestManagerV2-15.0.0-bs1.47.0.zip` をダウンロードし、`Plugins` と `UserData` フォルダをゲームフォルダへ上書きコピーする
 
 Twitch のチャットへ接続するには CatCore が必要です。
 

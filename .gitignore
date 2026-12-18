@@ -338,3 +338,7 @@ ASALocalRun/
 
 # BeatPulse healthcheck temp database
 healthchecksdb
+
+# Local-only CatCore 2.0 flavor binaries (do not commit)
+Libs/CatCore2/
+SongRequestManagerV2/Libs/CatCore2/
