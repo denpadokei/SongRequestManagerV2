@@ -142,9 +142,13 @@ namespace SongRequestManagerV2.Bots
         private IEnumerator ResolveCurrentUserRoutine()
         {
             const int maxAttempts = 40;
+            var loggedError = false;
             for (var attempt = 0; attempt < maxAttempts; attempt++) {
                 try {
-                    var platform = this._platform;
+                    var platform = this._platform ?? ProjectContext.Instance?.Container?.TryResolve<IPlatform>();
+                    if (platform != null) {
+                        this._platform = platform;
+                    }
                     var user = platform?.user;
                     if (platform != null && user != null) {
                         var vendor = platform.vendor;
@@ -156,8 +160,10 @@ namespace SongRequestManagerV2.Bots
                     }
                 }
                 catch (Exception ex) {
-                    Logger.Error(ex);
-                    yield break;
+                    if (!loggedError) {
+                        Logger.Error(ex);
+                        loggedError = true;
+                    }
                 }
                 yield return new UnityEngine.WaitForSecondsRealtime(0.25f);
             }

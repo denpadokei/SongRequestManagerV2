@@ -272,9 +272,6 @@
     </Reference>
   </ItemGroup>
   <!-- CatCore flavor: BeatMods (default, CatCore 1.1.0) or 2.0.0 (Libs\CatCore2\CatCore.dll). -->
-  <PropertyGroup Condition="'$(CatCoreFlavor)' == '2.0.0'">
-    <DefineConstants>$(DefineConstants);CATCORE2</DefineConstants>
-  </PropertyGroup>
   <!-- CatCore 2.0 flavor: bundle CatCore into the release artifact/zip (not on BeatMods). -->
   <Target Name="AddCatCoreToOutput" AfterTargets="BSMT_SetOutputs" BeforeTargets="CopyToArtifactDestination" Condition="'$(CatCoreFlavor)' == '2.0.0'">
     <Error Condition="!Exists('$(MSBuildProjectDirectory)\Libs\CatCore2\CatCore.dll')" Text="CatCoreFlavor=2.0.0 requires $(MSBuildProjectDirectory)\Libs\CatCore2\CatCore.dll. Place the local-only CatCore 2.0 files under Libs\CatCore2." />
