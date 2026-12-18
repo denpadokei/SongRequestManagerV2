@@ -571,10 +571,28 @@ namespace SongRequestManagerV2.Views
 
         public async void Initialize()
         {
-            this._audioSource = Instantiate(Resources.FindObjectsOfTypeAll<BasicUIAudioManager>().FirstOrDefault().GetField<AudioSource, BasicUIAudioManager>("_audioSource"));
-            this._audioSource.pitch = 1;
-            var clips = Resources.FindObjectsOfTypeAll<BasicUIAudioManager>().FirstOrDefault().GetField<AudioClip[], BasicUIAudioManager>("_clickSounds");
-            this._randomSoundPicker = new RandomObjectPicker<AudioClip>(clips, 0.07f);
+            try {
+                var uiAudioManager = Resources.FindObjectsOfTypeAll<BasicUIAudioManager>().FirstOrDefault();
+                AudioSource[] audioSources = uiAudioManager != null ? uiAudioManager.GetField<AudioSource[], BasicUIAudioManager>("_audioSources") : null;
+                var audioSourceTemplate = audioSources != null ? audioSources.FirstOrDefault(s => s != null) : null;
+                if (audioSourceTemplate != null) {
+                    this._audioSource = Instantiate(audioSourceTemplate);
+                }
+                else {
+                    Logger.Info("Could not find BasicUIAudioManager audio source; creating a fallback AudioSource.");
+                    this._audioSource = this.gameObject.AddComponent<AudioSource>();
+                    this._audioSource.playOnAwake = false;
+                    this._audioSource.spatialBlend = 0f;
+                }
+                this._audioSource.pitch = 1;
+                var clips = uiAudioManager != null ? uiAudioManager.GetField<AudioClip[], BasicUIAudioManager>("_clickSounds") : null;
+                if (clips != null && clips.Length > 0) {
+                    this._randomSoundPicker = new RandomObjectPicker<AudioClip>(clips, 0.07f);
+                }
+            }
+            catch (Exception e) {
+                Logger.Error(e);
+            }
             try {
                 Loader.SongsLoadedEvent += this.SongLoader_SongsLoadedEvent;
             }
