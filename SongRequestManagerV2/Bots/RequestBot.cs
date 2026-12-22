@@ -19,11 +19,11 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Timers;
 using System.Web;
 using UnityEngine.SceneManagement;
+using OculusStudios.Platform.Core;
 using Zenject;
 
 #if DEBUG
@@ -67,6 +67,7 @@ namespace SongRequestManagerV2.Bots
         public const string BEATMAPS_NA_CDN_ROOT_URL = "https://na.cdn.beatsaver.com";
 
         private readonly System.Timers.Timer _timer = new System.Timers.Timer(500);
+        private IPlatform _platform;
 
         [Inject]
         public StringNormalization Normalize { get; private set; }
@@ -114,9 +115,10 @@ namespace SongRequestManagerV2.Bots
         private static readonly string s_success = "";
         #region 構築・破棄
         [Inject]
-        protected void Constractor(IPlatformUserModel platformUserModel)
+        protected void Constractor([InjectOptional] IPlatform platform)
         {
             Logger.Debug("Constractor call");
+            this._platform = platform;
             if (RequestBotConfig.Instance.PPSearch) {
                 // Start loading PP data
                 Dispatcher.RunOnMainThread(async () =>
@@ -125,12 +127,6 @@ namespace SongRequestManagerV2.Bots
                 });
             }
             this.Setup();
-            if (CurrentUser == null) {
-                platformUserModel.GetUserInfo(CancellationToken.None).Await(r =>
-                {
-                    CurrentUser = r;
-                });
-            }
         }
         public void Initialize()
         {
@@ -138,6 +134,40 @@ namespace SongRequestManagerV2.Bots
             SceneManager.activeSceneChanged += this.SceneManager_activeSceneChanged;
             this._timer.Elapsed += this.Timer_Elapsed;
             this._timer.Start();
+            if (CurrentUser == null) {
+                Dispatcher.RunCoroutine(this.ResolveCurrentUserRoutine());
+            }
+        }
+
+        private IEnumerator ResolveCurrentUserRoutine()
+        {
+            const int maxAttempts = 40;
+            var loggedError = false;
+            for (var attempt = 0; attempt < maxAttempts; attempt++) {
+                try {
+                    var platform = this._platform ?? ProjectContext.Instance?.Container?.TryResolve<IPlatform>();
+                    if (platform != null) {
+                        this._platform = platform;
+                    }
+                    var user = platform?.user;
+                    if (platform != null && user != null) {
+                        var vendor = platform.vendor;
+                        CurrentUser = new UserInfo(
+                            vendor == Vendor.Meta ? UserInfo.Platform.Oculus : (vendor == Vendor.Valve ? UserInfo.Platform.Steam : UserInfo.Platform.Test),
+                            user.userId.ToString(),
+                            user.displayName);
+                        yield break;
+                    }
+                }
+                catch (Exception ex) {
+                    if (!loggedError) {
+                        Logger.Error(ex);
+                        loggedError = true;
+                    }
+                }
+                yield return new UnityEngine.WaitForSecondsRealtime(0.25f);
+            }
+            Logger.Error("Failed to resolve platform user for CurrentUser; leaving CurrentUser unset.");
         }
 
         protected virtual void Dispose(bool disposing)
