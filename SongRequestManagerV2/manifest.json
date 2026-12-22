@@ -9,7 +9,7 @@
   "dependsOn": {
     "SongCore": "^3.17.0",
     "BSIPA": "^4.3.8",
-    "CatCore": "^1.1.0 || ^2.0.0-alpha2",
+    "CatCore": "^1.1.0 || ^2.0.0-alpha3",
     "SiraUtil": "^3.5.1",
     "BeatSaberMarkupLanguage": "^1.14.3"
   },
